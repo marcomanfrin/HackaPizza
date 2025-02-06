@@ -15,10 +15,10 @@ def read_csv(csv_path):
 def read_csv_with_distances(csv_path):
     # Leggi il file CSV in un DataFrame
     df = pd.read_csv(csv_path, index_col=0)  # Usa la prima colonna come indice
-    
+
     # Crea una lista di tuple (pianeta1, pianeta2, distanza)
     distanze = []
-    
+
     # Itera sulle righe e colonne per ottenere le distanze
     for pianeta1 in df.index:
         for pianeta2 in df.columns:
@@ -26,7 +26,7 @@ def read_csv_with_distances(csv_path):
             distanza = df.loc[pianeta1, pianeta2]
             if pianeta1 != pianeta2:  # Escludi la distanza di un pianeta da se stesso
                 distanze.append((pianeta1, pianeta2, distanza))
-    
+
     return distanze
 
 
@@ -43,7 +43,7 @@ def extract_text_from_pdf(percorso_pdf):
     with open(percorso_pdf, "rb") as file:
         # Creo un oggetto PdfReader per leggere il contenuto del PDF
         lettore_pdf = PyPDF2.PdfReader(file)
-   
+
         # Itero su tutte le pagine del PDF
         for pagina in lettore_pdf.pages:
             testo_pagina = pagina.extract_text()
@@ -100,10 +100,8 @@ def salva_tutto_in_unico_file(testi_pre_processati, nome_file="testo_unificato.t
             f.write(f"--- Inizio documento: {nome_file} ---\n")
             f.write(str(testo))  # Convertiamo testo in stringa nel caso fosse un altro tipo di dato
             f.write("\n\n")
-    
+ 
     print(f"Testo salvato in {nome_file}")
-
-
 
 testo_manuale_di_cucina = extract_text_from_pdf_v2("documents/Manuale di Cucina.pdf")
 testo_codice_galattico = extract_text_from_pdf_v2("documents/Codice Galattico.pdf")
